@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fazle Imamul Karim — Senior Software Engineer | Cloud &amp; AI</title>
+  <meta name="description" content="Portfolio of Fazle Imamul Karim — Senior Software Engineer with 13+ years of experience in .NET, Angular, React, Azure, Cloud Migration, DevOps, and AI/RAG engineering." />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-alt: #111827;
+      --card: #151f32;
+      --border: #24324d;
+      --text: #e5ecf6;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent-2: #818cf8;
+      --success: #34d399;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+      --radius: 14px;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.08), transparent 36%),
+                  radial-gradient(circle at bottom left, rgba(129, 140, 248, 0.07), transparent 36%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 17, 32, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .brand span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    /* Layout */
+    main { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem 4rem; }
+    section { padding: 3.5rem 0; border-bottom: 1px solid rgba(36, 50, 77, 0.6); }
+    section:last-of-type { border-bottom: none; }
+    .section-title {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+    }
+    .section-sub { color: var(--muted); margin-bottom: 1.75rem; font-size: 0.96rem; }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.85rem;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-role {
+      font-size: 1.1rem;
+      color: #cbd5e1;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+    .hero p { color: var(--muted); max-width: 62ch; margin-bottom: 1.6rem; }
+    .cta-row { display: flex; gap: 0.85rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.68rem 1.25rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; opacity: 0.92; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #08111f;
+    }
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--card);
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 1rem;
+    }
+    .stat-item {
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid rgba(36, 50, 77, 0.7);
+    }
+    .stat-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .stat-num { font-size: 1.5rem; font-weight: 700; color: var(--accent); }
+    .stat-label { font-size: 0.85rem; color: var(--muted); }
+
+    /* Cards & Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.15rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 0.6rem; color: var(--text); }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.5rem; }
+    .tag {
+      font-size: 0.78rem;
+      padding: 0.24rem 0.6rem;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.1);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .tag.accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.25);
+    }
+
+    /* Timeline */
+    .timeline { display: grid; gap: 1.25rem; }
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+    .exp-role { font-weight: 700; font-size: 1.08rem; }
+    .exp-company { color: var(--accent); font-weight: 600; }
+    .exp-date { font-size: 0.85rem; color: var(--muted); }
+    ul.clean { margin-left: 1.15rem; color: #cbd5e1; font-size: 0.94rem; }
+    ul.clean li { margin-bottom: 0.35rem; }
+
+    /* Featured Project */
+    .featured {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: linear-gradient(145deg, rgba(21, 31, 50, 0.98), rgba(14, 26, 48, 0.98));
+    }
+    .project-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.55rem;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--success);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      white-space: nowrap;
+    }
+    .project-meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.65rem; }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .contact-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+    }
+    .contact-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .contact-value { font-size: 0.95rem; font-weight: 600; margin-top: 0.2rem; word-break: break-word; }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.25rem;
+      color: var(--muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding-top: 3rem; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">Fazle Imamul <span>Karim</span></div>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div>
+        <span class="eyebrow">Dhaka, Bangladesh &bull; Open to Opportunities</span>
+        <h1>Senior Software Engineer<br /><span>Cloud, DevOps &amp; AI</span></h1>
+        <div class="hero-role">.NET 10 &bull; Angular &bull; React &bull; Azure &bull; Microsoft Agent Framework &bull; RAG</div>
+        <p>
+          Full-stack engineer with 13+ years of experience delivering enterprise web, desktop, and cloud-native applications.
+          Experienced in Snowflake migrations, event-driven microservices, Azure DevOps CI/CD, Docker containerization,
+          and building production-style LLM &amp; RAG systems with observability and security guardrails.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#projects">View Key Projects</a>
+          <a class="btn btn-outline" href="https://github.com/imamulkarim" target="_blank" rel="noopener">GitHub Profile</a>
+          <a class="btn btn-outline" href="https://www.linkedin.com/in/imamulkarim" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+
+      <aside class="stat-card" aria-label="Career highlights">
+        <div class="stat-item">
+          <div class="stat-num">13+ Years</div>
+          <div class="stat-label">Enterprise software &amp; distributed systems</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">2&ndash;5&times; Faster</div>
+          <div class="stat-label">Query performance post-Snowflake migration</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">50% Time Saved</div>
+          <div class="stat-label">Manual payroll processing reduction</div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <h2 class="section-title">Core Skills</h2>
+      <p class="section-sub">Technologies, platforms, and engineering practices I work with daily.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Languages &amp; Backend</h3>
+          <div class="tags">
+            <span class="tag accent">C#</span>
+            <span class="tag accent">.NET 10 / .NET Core</span>
+            <span class="tag">ASP.NET MVC</span>
+            <span class="tag">Web API</span>
+            <span class="tag">EF Core</span>
+            <span class="tag">REST API</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Python</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">WCF</span>
+            <span class="tag">WinForms / WPF</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>AI &amp; Agentic Engineering</h3>
+          <div class="tags">
+            <span class="tag accent">Microsoft Agent Framework</span>
+            <span class="tag accent">RAG</span>
+            <span class="tag accent">pgvector</span>
+            <span class="tag">LLM Orchestration</span>
+            <span class="tag">Local Embeddings</span>
+            <span class="tag">UglyToad.PdfPig</span>
+            <span class="tag">Output Guardrails</span>
+            <span class="tag">Microsoft Foundry-ready</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Frontend</h3>
+          <div class="tags">
+            <span class="tag accent">Angular</span>
+            <span class="tag accent">React</span>
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">Bootstrap</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Cloud &amp; Messaging</h3>
+          <div class="tags">
+            <span class="tag accent">Microsoft Azure</span>
+            <span class="tag">Azure Service Bus</span>
+            <span class="tag">API Management (APIM)</span>
+            <span class="tag">Key Vault</span>
+            <span class="tag">Azure Monitor</span>
+            <span class="tag">ARM Templates / CLI</span>
+            <span class="tag">AWS SNS</span>
+            <span class="tag">RabbitMQ</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Data &amp; BI</h3>
+          <div class="tags">
+            <span class="tag accent">PostgreSQL</span>
+            <span class="tag accent">SQL Server</span>
+            <span class="tag accent">Snowflake</span>
+            <span class="tag">Cosmos DB</span>
+            <span class="tag">Oracle 10g</span>
+            <span class="tag">Power BI (DAX)</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>DevOps, Observability &amp; Testing</h3>
+          <div class="tags">
+            <span class="tag accent">Docker &amp; Compose</span>
+            <span class="tag accent">Azure DevOps YAML</span>
+            <span class="tag">GitHub Actions</span>
+            <span class="tag">Prometheus</span>
+            <span class="tag">Grafana</span>
+            <span class="tag">Kubernetes Basics</span>
+            <span class="tag">xUnit / NUnit / MSTest</span>
+            <span class="tag">Moq / NSubstitute</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <h2 class="section-title">Experience</h2>
+      <p class="section-sub">Track record delivering healthcare analytics, event-driven SaaS, and enterprise systems.</p>
+      <div class="timeline">
+        <div class="card">
+          <div class="exp-header">
+            <div>
+              <span class="exp-role">Senior Software Engineer</span> &mdash;
+              <span class="exp-company">Mercury IT International Limited (Veradigm)</span>
+            </div>
+            <span class="exp-date">August 2023 &ndash; February 2026</span>
+          </div>
+          <ul class="clean">
+            <li>Migrated legacy SQL healthcare risk analytics workloads to Snowflake, enabling scalable cloud-native analytics and improving query performance by <strong>2&ndash;5&times;</strong>.</li>
+            <li>Developed, refactored, and modernized backend components using C# / .NET Core, unit testing, and Domain-Driven Design (DDD).</li>
+            <li>Monitored Azure DevOps YAML CI/CD pipelines for automated testing and deployment.</li>
+            <li>Collaborated within Agile teams and mentored junior engineers.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="exp-header">
+            <div>
+              <span class="exp-role">Team Lead &amp; Senior Engineer</span> &mdash;
+              <span class="exp-company">Mediasoft Data Systems Ltd</span>
+            </div>
+            <span class="exp-date">May 2012 &ndash; June 2023</span>
+          </div>
+          <ul class="clean">
+            <li>Built and maintained well-tested microservices using event-driven patterns with RabbitMQ and Azure Service Bus for modularity, scalability, and fault isolation.</li>
+            <li>Automated build, test, and single-container deployment workflows using Azure DevOps YAML CI/CD pipelines.</li>
+            <li>Designed complex database schemas and optimized SQL queries across MS SQL Server, Oracle, and PostgreSQL.</li>
+            <li>Led troubleshooting, production support, and incremental reliability enhancements across enterprise client deployments.</li>
+          </ul>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="exp-header">
+              <div>
+                <span class="exp-role">Junior Software Engineer</span><br />
+                <span class="exp-company">Epsilon Technology</span>
+              </div>
+              <span class="exp-date">2011 &ndash; 2012</span>
+            </div>
+            <p class="project-meta">Developed modules using ASP.NET Web Forms, ADO.NET, and SQL Server 2008 across requirement analysis, design, deployment, and maintenance.</p>
+          </div>
+
+          <div class="card">
+            <div class="exp-header">
+              <div>
+                <span class="exp-role">Junior Software Engineer</span><br />
+                <span class="exp-company">Digital Optimize</span>
+              </div>
+              <span class="exp-date">2010 &ndash; 2011</span>
+            </div>
+            <p class="project-meta">Developed web application modules using ASP.NET Web Forms, ADO.NET, and SQL Server 2008.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <h2 class="section-title">Key Projects</h2>
+      <p class="section-sub">Selected open-source, cloud, and enterprise software systems.</p>
+      <div class="grid-2">
+        <div class="card featured" style="grid-column: 1 / -1;">
+          <div class="project-head">
+            <h3>PcPartsAgentMvc &mdash; AI Support Platform</h3>
+            <span class="badge">Featured &bull; .NET 10 + RAG</span>
+          </div>
+          <p class="project-meta">
+            <a href="https://github.com/imamulkarim/PcPartsAgentMvc" target="_blank" rel="noopener">github.com/imamulkarim/PcPartsAgentMvc</a>
+          </p>
+          <ul class="clean">
+            <li>Built a .NET 10 ASP.NET Core MVC support platform combining <strong>Microsoft Agent Framework (MAF)</strong> tool calling, <strong>PostgreSQL + pgvector RAG</strong> over policy PDFs (UglyToad.PdfPig + local embeddings), and stateful multi-step workflow routing with <code>SourceTag</code> citations.</li>
+            <li>Implemented two-step order drafting with server-side VAT/pricing validation, DB-backed session history (<code>ChatSession</code>/<code>ChatTurn</code>), SSE streaming, and security middleware (token budget, structured logging, output/secret redaction guards).</li>
+            <li>Containerized the full stack with Docker Compose (<code>web</code>, <code>pgvector/pgvector:pg18</code>, pgAdmin, Prometheus, Grafana) with <code>/metrics</code> scraping and <code>host.docker.internal</code> routing designed to translate to Microsoft Foundry.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag accent">.NET 10 MVC</span>
+            <span class="tag accent">MAF</span>
+            <span class="tag accent">pgvector RAG</span>
+            <span class="tag">Docker Compose</span>
+            <span class="tag">Prometheus</span>
+            <span class="tag">Grafana</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>VP DDL (Run Post Data Load)</h3>
+          <p class="project-meta">Legacy Healthcare Platform Modernization &bull; <a href="https://www.veradigm.com" target="_blank" rel="noopener">veradigm.com</a></p>
+          <p class="project-meta">Modernized multi-tenant healthcare backend applications using Snowflake, C#/.NET, Clean Architecture, and DDD, backed by MSTest unit, integration, and API tests in Azure DevOps CI/CD pipelines.</p>
+          <div class="tags">
+            <span class="tag">Snowflake</span><span class="tag">.NET Core</span><span class="tag">DDD</span><span class="tag">MSTest</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Pizza Coupon Platform</h3>
+          <p class="project-meta"><a href="https://github.com/imamulkarim/pizza-ordering-process" target="_blank" rel="noopener">github.com/imamulkarim/pizza-ordering-process</a></p>
+          <p class="project-meta">Built with ASP.NET Core, React, Cosmos DB, Azure API Management, Microsoft Entra auth/SSO, Bicep IaC, BDD/unit tests, and automated Azure DevOps CI/CD pipelines.</p>
+          <div class="tags">
+            <span class="tag">ASP.NET Core</span><span class="tag">React</span><span class="tag">Cosmos DB</span><span class="tag">Bicep IaC</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>CloudPOS &mdash; Multi-Tenant POS</h3>
+          <p class="project-meta">Scaled sales and distribution across Super Shops, Garments, Pharmacies, Food, and Mobile sectors with event-driven messaging and Power BI analytics.</p>
+          <div class="tags">
+            <span class="tag">Web API</span><span class="tag">Angular</span><span class="tag">RabbitMQ</span><span class="tag">Service Bus</span><span class="tag">Docker</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Sponsorship Management System</h3>
+          <p class="project-meta">Role-based sponsorship request and approval workflow for managers and finance administrators built with .NET 10 (Clean Architecture) and React.</p>
+          <div class="tags">
+            <span class="tag">.NET 10</span><span class="tag">Clean Architecture</span><span class="tag">React</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>VAT Pro &amp; Payroll Management</h3>
+          <p class="project-meta">NBR-authorized VAT compliance software (Nasir Group, Akhter Group) and automated payroll/attendance systems (Akhter Group, Gadget &amp; Gear, Cycle Life) cutting manual salary processing time by 50%.</p>
+          <div class="tags">
+            <span class="tag">ASP.NET Core</span><span class="tag">Angular</span><span class="tag">MSSQL</span><span class="tag">EF</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Hospital Management, ERP &amp; Apex POS</h3>
+          <p class="project-meta">Delivered Hospital Management (Kumudini &amp; City Hospital), ERP modules (Procurement, Production, Inventory, Supply Chain, CRM, MIS), and Apex POS virtual e-commerce promotions.</p>
+          <div class="tags">
+            <span class="tag">Web API</span><span class="tag">MSSQL</span><span class="tag">WCF</span><span class="tag">Crystal Reports</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section id="education">
+      <div class="grid-2">
+        <div>
+          <h2 class="section-title">Education</h2>
+          <p class="section-sub">Academic background in Computer Science.</p>
+          <div class="card">
+            <ul class="clean" style="margin-left: 1rem;">
+              <li><strong>M.Sc. in Computer Science &amp; Engineering</strong><br /><span style="color: var(--muted);">Daffodil International University, 2013 &bull; CGPA 3.81 / 4.00</span></li>
+              <li style="margin-top: 0.75rem;"><strong>B.Sc. in Computer Science &amp; Engineering</strong><br /><span style="color: var(--muted);">Northern University Bangladesh, 2009 &bull; CGPA 3.89 / 4.00</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="section-title">Certifications &amp; Training</h2>
+          <p class="section-sub">Verified cloud, agile, and analytics credentials.</p>
+          <div class="card">
+            <ul class="clean" style="margin-left: 1rem;">
+              <li><strong>Microsoft Certified: Azure Developer Associate</strong><br /><span style="color: var(--muted);">ID: 787F436E26566CE7</span></li>
+              <li style="margin-top: 0.5rem;"><strong>Certified SAFe&reg; 6 Scrum Master</strong><br /><span style="color: var(--muted);">ID: 5fe36e95-25fc-4443-994a-064237626906</span></li>
+              <li style="margin-top: 0.5rem;"><strong>Coursera:</strong> Software Processes and Agile Practices</li>
+              <li style="margin-top: 0.5rem;"><strong>LinkedIn Learning:</strong> Power BI Data Modeling with DAX</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2 class="section-title">Get In Touch</h2>
+      <p class="section-sub">Available for senior software engineering, cloud, DevOps, and AI engineering roles.</p>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <div class="contact-label">Email</div>
+          <div class="contact-value"><a href="mailto:Imamul.karim@gmail.com">Imamul.karim@gmail.com</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">Phone / WhatsApp</div>
+          <div class="contact-value"><a href="tel:+8801817538161">+8801817538161</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-value"><a href="https://www.linkedin.com/in/imamulkarim" target="_blank" rel="noopener">linkedin.com/in/imamulkarim</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">GitHub</div>
+          <div class="contact-value"><a href="https://github.com/imamulkarim" target="_blank" rel="noopener">github.com/imamulkarim</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2027 Fazle Imamul Karim &bull; Built as a single-file static portfolio for GitHub Pages.
+  </footer>
+</body>
+</html>
